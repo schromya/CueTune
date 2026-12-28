@@ -48,9 +48,9 @@ Wire the SD Card reader to the ESP32 as shown below:
 |---------------------|-----------------|
 | 3V3                 | 3.3V            |
 | CS                  | GPIO 33 (D33)   |
-| MOSI                | GPIO 32 (D32)   |
-| CLK                 | GPIO 35 (D35)   |
-| MISO                | GPIO 34 (D34)   |
+| MOSI                | GPIO 23 (D23)   |
+| CLK                 | GPIO 18 (18)    |
+| MISO                | GPIO 19 (D19)   |
 | GND                 | GND             |
 
 Make sure the SD card you will be using is formatted as FAT32 (you can reference [this guide](https://itsfoss.com/format-usb-drive-sd-card-ubuntu/) for formatting).
@@ -109,7 +109,7 @@ Once the upload is complete, you can connect the ESP32 webserver by using anothe
 
 ## Troubleshooting
 * Arduino Serial Monitor/Plotter Error: `command 'open' failed: Permission denied. Cood not connect to <YOUR_PORT> serial port.`
-    * Ubuntu Solution: Run `sudo chmod a+rw <YOUR_PORT>` (example: `sudo chmod a+rw /dev/ttyUSB0`)
+    * Ubuntu Solution: Run `sudo chmod a+rw <YOUR_PORT>` (example: `sudo chmod a+rw /dev/ttyUSB0`). Alternatively, for a permanent solution, run `sudo usermod -aG dialout "$USER"` and then log in/out.
 
 *  `ModuleNotFoundError: No module named 'serial'`
     * Ubuntu solution: Run `pip install pyserial`
